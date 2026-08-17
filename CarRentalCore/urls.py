@@ -28,6 +28,9 @@ urlpatterns = [
     path('api/auth/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('api/auth/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('api/', include('rentals.urls')),
+    
+    path('api/auth/', include('Accounts.urls')),
+
 
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"), ## dowenload the api schema
     path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema")),

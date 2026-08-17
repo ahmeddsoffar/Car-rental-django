@@ -32,3 +32,20 @@ class RegisterSerializer(serializers.ModelSerializer):
         UserProfile.objects.create(user=user)
 
         return user
+
+
+
+
+
+
+
+class ForgotPasswordSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+
+
+
+
+class VerifyResetCodeSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+    code = serializers.CharField(max_length=6)
+    new_password = serializers.CharField(validators=[validate_password])
